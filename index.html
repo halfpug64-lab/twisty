@@ -297,9 +297,22 @@ html.duo #app.is-solved .playscroll{display:grid;grid-template-columns:minmax(0,
 html.duo #app.is-solved .playscroll > *{grid-column:1}
 html.duo #app.is-solved #done{grid-column:2;grid-row:1/span 4;align-self:center}
 html.duo .donecard .why{font-size:19px}
+/* Temporary "disabled" screen. To turn the game back on, delete this block and the #paused div below. */
+#paused{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--sky)}
+#paused .card{background:var(--paper);border:3px solid var(--ink);border-radius:28px;box-shadow:0 6px 0 var(--ink);max-width:420px;width:100%;padding:32px 24px;text-align:center}
+#paused h1{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(30px,9vw,40px);line-height:1.05;margin:0 0 12px}
+#paused p{margin:0;font-size:17px;font-weight:600;color:var(--slate);line-height:1.45}
+#paused ~ #app{display:none}
 </style>
 </head>
 <body>
+
+<div id="paused" role="alert">
+  <div class="card">
+    <h1>Twisty is taking a break</h1>
+    <p>This has been temporarily disabled. Check back soon for new clues.</p>
+  </div>
+</div>
 
 <div id="app">
   <header class="bar">
